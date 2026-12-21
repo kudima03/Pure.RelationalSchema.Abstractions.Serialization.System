@@ -27,7 +27,7 @@ All converters read and write via the concrete types from `Pure.RelationalSchema
 
 ## Dependencies
 
-- [`Pure.RelationalSchema`](https://github.com/kudima03/Pure.RelationalSchema/tree/2.2.0) — concrete implementations of the relational schema domain model (`Column`, `Table`, `Schema`, `ForeignKey`, `Index`, and all `IColumnType` variants)
+- [`Pure.RelationalSchema`](https://github.com/kudima03/Pure.RelationalSchema/tree/3.0.0) — concrete implementations of the relational schema domain model (`Column`, `Table`, `Schema`, `ForeignKey`, `Index`, and all `IColumnType` variants)
 
 This package does **not** reference converters for the primitive types the model is built from: names are `IString` and the index uniqueness flag is `IBool`. Those converters come from [`Pure.Primitives.Abstractions.Serialization.System`](https://github.com/kudima03/Pure.Primitives.Abstractions.Serialization.System) (`PrimitiveConverters`), which you install and register yourself (see [Installation](#installation) and [Usage](#usage)).
 
@@ -43,7 +43,7 @@ This package does **not** reference converters for the primitive types the model
 
 ```shell
 dotnet add package Pure.RelationalSchema.Abstractions.Serialization.System
-dotnet add package Pure.Primitives.Abstractions.Serialization.System --version 0.1.0-preview.0.3.0
+dotnet add package Pure.Primitives.Abstractions.Serialization.System --version 0.1.0-preview.1.0.0
 ```
 
 `Pure.Primitives.Abstractions.Serialization.System` provides `PrimitiveConverters`, which write an `IString` as a JSON string and an `IBool` as a JSON boolean. Without them, every `IString` (table, column and schema names, and the column type name written by `ColumnTypeConverter`) is written as an array of `{"CharValue":"x"}` objects and reading the JSON back throws `NotSupportedException`.
