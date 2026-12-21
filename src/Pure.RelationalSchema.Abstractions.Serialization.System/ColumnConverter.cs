@@ -8,13 +8,23 @@ using Column = RelationalSchema.Column.Column;
 
 public sealed class ColumnConverter : JsonConverter<IColumn>
 {
+    public override bool CanConvert(Type typeToConvert)
+    {
+        return typeof(IColumn).IsAssignableFrom(typeToConvert)
+            && typeToConvert != typeof(Column);
+    }
+
     public override IColumn Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
         JsonSerializerOptions options
     )
     {
-        return JsonSerializer.Deserialize<Column>(ref reader, options)!;
+        return typeToConvert != typeof(IColumn)
+            ? throw new NotSupportedException(
+                $"Cannot read {typeToConvert}: read {nameof(IColumn)} or {nameof(Column)}."
+            )
+            : (IColumn)JsonSerializer.Deserialize<Column>(ref reader, options)!;
     }
 
     public override void Write(
