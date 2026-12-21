@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** Updated the `Pure.RelationalSchema` dependency from 2.2.0 to
+  3.0.0, which brings `Pure.Primitives` 4.1.0. The public API of this package
+  is unchanged and the JSON it reads and writes is the same, but `Equals` now
+  throws `NotSupportedException` on every schema type and primitive, so compare
+  the underlying values instead (e.g. `a.Name.TextValue == b.Name.TextValue`).
+  Register `PrimitiveConverters` from `Pure.Primitives.Abstractions.Serialization.System`
+  0.1.0-preview.1.0.0 or later, which is built on `Pure.Primitives` 4.1.0.
+
 ## [0.1.0-preview.1.2.0] — 2026-11-11
 
 ### Added
