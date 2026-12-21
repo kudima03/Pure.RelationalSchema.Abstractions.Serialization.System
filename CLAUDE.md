@@ -33,6 +33,10 @@ This is a **JSON converter library** — six sealed `JsonConverter<T>` classes p
 - `TableConverter : JsonConverter<ITable>` — deserializes to `Table(name, columns, indexes)`
 - `RelationalSchemaConverters : IEnumerable<JsonConverter>` — yields all six converters; register with `JsonSerializerOptions.Converters`
 
+**Runtime types:** each converter overrides `CanConvert` to accept every type assignable to its interface, so a value written as its runtime type (ASP.NET endpoints, `object`, concrete-typed properties) gets the same JSON as its interface. `ColumnConverter`, `TableConverter`, `IndexConverter`, `ForeignKeyConverter` and `SchemaConverter` exclude their own `Pure.RelationalSchema` record from `CanConvert`, because they serialize that record by reflection; accepting it would make the converter call itself (stack overflow). `Read` throws `NotSupportedException` for a requested type the converter cannot create.
+
+**Tests:** `Golden/*.json` hold the JSON written by the released 0.1.0-preview.2.0.0 package for the samples in `Fakes/Samples.cs`; the tests require the declared-interface output to stay byte for byte the same. `EndpointTests` start Kestrel on `127.0.0.1:0` (the test project references `Microsoft.AspNetCore.App`).
+
 **Dependency on `Pure.RelationalSchema`:** this package depends on the concrete implementations to drive serialization. The `Read` methods deserialize into the concrete types (e.g., `Column`, `Schema`), and the `Write` methods construct a new concrete instance from the interface value before serializing — this ensures the output is stable regardless of which implementation of `ISchema` (or any other interface) is passed in.
 
 **Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0. `IsAotCompatible` is `false` — the `ColumnTypeConverter` builds an `IEnumerable` of all known `IColumnType` instances at runtime to match by name.

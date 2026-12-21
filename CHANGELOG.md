@@ -6,6 +6,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** every converter now also handles the types that implement its
+  interface, not only the interface itself. A value gets the same JSON whether
+  it is declared as its interface, as its own type or as `object`, and also when
+  an ASP.NET minimal API or MVC action returns it (ASP.NET writes the runtime
+  type). Before, a `StringColumnType` written as itself came out as
+  `{"Name":"string"}` instead of `"string"`, and your own implementations of
+  `IColumn`, `ITable`, `IIndex`, `IForeignKey` and `ISchema` were written with
+  all their public properties; now they are written in the documented format.
+  The JSON written for a declared interface is unchanged, byte for byte.
+- **Breaking:** reading JSON as your own implementation of one of these
+  interfaces (for example `Deserialize<MyColumn>`) now throws
+  `NotSupportedException`, because the converters create the
+  `Pure.RelationalSchema` records. Read the interface instead. Reading as
+  `Column`, `Table`, `Index`, `ForeignKey` or `Schema` works as before, and
+  reading as a column type such as `StringColumnType` now works too (it throws
+  `JsonException` if the JSON names another column type).
+
 ## [0.1.0-preview.2.0.0] — 2026-12-21
 
 ### Changed

@@ -1,0 +1,89 @@
+{
+  "name": "users",
+  "columns": [
+    {
+      "name": "id",
+      "type": "uuid"
+    },
+    {
+      "name": "bool_value",
+      "type": "bool"
+    },
+    {
+      "name": "date_value",
+      "type": "date"
+    },
+    {
+      "name": "datetime_value",
+      "type": "datetime"
+    },
+    {
+      "name": "determined_hash_value",
+      "type": "determined_hash"
+    },
+    {
+      "name": "int_value",
+      "type": "int"
+    },
+    {
+      "name": "long_value",
+      "type": "long"
+    },
+    {
+      "name": "string_value",
+      "type": "string"
+    },
+    {
+      "name": "time_value",
+      "type": "time"
+    },
+    {
+      "name": "uint_value",
+      "type": "uint"
+    },
+    {
+      "name": "ulong_value",
+      "type": "ulong"
+    },
+    {
+      "name": "ushort_value",
+      "type": "ushort"
+    },
+    {
+      "name": "double_value",
+      "type": "double"
+    },
+    {
+      "name": "float_value",
+      "type": "float"
+    },
+    {
+      "name": "uuid_value",
+      "type": "uuid"
+    }
+  ],
+  "indexes": [
+    {
+      "isUnique": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "email",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "isUnique": false,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        }
+      ]
+    }
+  ]
+}

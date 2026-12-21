@@ -8,13 +8,23 @@ using ForeignKey = RelationalSchema.ForeignKey.ForeignKey;
 
 public sealed class ForeignKeyConverter : JsonConverter<IForeignKey>
 {
+    public override bool CanConvert(Type typeToConvert)
+    {
+        return typeof(IForeignKey).IsAssignableFrom(typeToConvert)
+            && typeToConvert != typeof(ForeignKey);
+    }
+
     public override IForeignKey Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
         JsonSerializerOptions options
     )
     {
-        return JsonSerializer.Deserialize<ForeignKey>(ref reader, options)!;
+        return typeToConvert != typeof(IForeignKey)
+            ? throw new NotSupportedException(
+                $"Cannot read {typeToConvert}: read {nameof(IForeignKey)} or {nameof(ForeignKey)}."
+            )
+            : (IForeignKey)JsonSerializer.Deserialize<ForeignKey>(ref reader, options)!;
     }
 
     public override void Write(

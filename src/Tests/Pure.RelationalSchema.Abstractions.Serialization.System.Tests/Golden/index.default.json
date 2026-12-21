@@ -1,0 +1,1 @@
+{"IsUnique":true,"Columns":[{"Name":"id","Type":"uuid"},{"Name":"email","Type":"string"}]}

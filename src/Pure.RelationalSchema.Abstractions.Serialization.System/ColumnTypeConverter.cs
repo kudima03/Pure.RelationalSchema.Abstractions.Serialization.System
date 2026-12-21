@@ -7,13 +7,17 @@ namespace Pure.RelationalSchema.Abstractions.Serialization.System;
 
 public sealed class ColumnTypeConverter : JsonConverter<IColumnType>
 {
+    public override bool CanConvert(Type typeToConvert)
+    {
+        return typeof(IColumnType).IsAssignableFrom(typeToConvert);
+    }
+
     public override IColumnType Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
         JsonSerializerOptions options
     )
     {
-        string columnType = JsonSerializer.Deserialize<string>(ref reader, options)!;
         IEnumerable<IColumnType> types =
         [
             new BoolColumnType(),
@@ -32,8 +36,18 @@ public sealed class ColumnTypeConverter : JsonConverter<IColumnType>
             new UuidColumnType(),
         ];
 
-        return types.FirstOrDefault(x => x.Name.TextValue == columnType)
-            ?? throw new JsonException($"Unable to deserialize {nameof(IColumnType)}");
+        if (!types.Any(typeToConvert.IsInstanceOfType))
+        {
+            throw new NotSupportedException(
+                $"Cannot read {typeToConvert}: read {nameof(IColumnType)} or one of its types."
+            );
+        }
+
+        string columnType = JsonSerializer.Deserialize<string>(ref reader, options)!;
+
+        return types.FirstOrDefault(x =>
+            typeToConvert.IsInstanceOfType(x) && x.Name.TextValue == columnType
+        ) ?? throw new JsonException($"Unable to deserialize {nameof(IColumnType)}");
     }
 
     public override void Write(

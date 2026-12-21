@@ -72,3 +72,24 @@ foreach (JsonConverter converter in new RelationalSchemaConverters())
 string json = JsonSerializer.Serialize(schema, options);
 ISchema deserialized = JsonSerializer.Deserialize<ISchema>(json, options)!;
 ```
+
+## Runtime types
+
+Each converter handles its interface and every type that implements it. A `Column`, a `StringColumnType`, a `Schema` or your own implementation is written with the same JSON as when it is declared as its interface: passed as `object`, put in a `List<StringColumnType>`, held by a property of a concrete type, or returned from an ASP.NET minimal API or MVC action (ASP.NET writes the runtime type, not the declared one):
+
+```csharp
+builder.Services.ConfigureHttpJsonOptions(x =>
+{
+    foreach (JsonConverter converter in new PrimitiveConverters())
+        x.SerializerOptions.Converters.Add(converter);
+
+    foreach (JsonConverter converter in new RelationalSchemaConverters())
+        x.SerializerOptions.Converters.Add(converter);
+});
+
+app.MapGet("/schema", ISchema () => schema);
+```
+
+Register the converters with `AddControllers().AddJsonOptions(...)` for MVC.
+
+Read JSON as the interface (`ISchema`, `ITable`, `IColumn`, `IColumnType`, `IForeignKey`, `IIndex`) or as the `Pure.RelationalSchema` records (`Schema`, `Table`, `Column`, `ForeignKey`, `Index`, `StringColumnType`, ...). Reading as any other implementation throws `NotSupportedException`, because the converters create the `Pure.RelationalSchema` records.
